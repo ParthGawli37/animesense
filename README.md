@@ -1,246 +1,320 @@
+AnimeSense 🎌
+AnimeSense v1.0.3 is a lightweight, privacy-focused anime recommendation and discovery browser extension for Opera and Chromium-based browsers.
+It learns from your anime preferences and interactions, builds a local taste profile, and generates personalized recommendations without requiring a cloud account or external anime API.
+> **Status:** Beta / Personal Project  
+> **Version:** `1.0.3`  
+> **Architecture:** Manifest V3, offline-first, client-side
+✨ Features
+🎯 Personalized anime recommendations
+🧠 Local taste-profile learning
+🎬 Cold-start onboarding for new users
+⭐ Five-face rating system: `😞 😕 😐 🙂 🤩`
+⏭️ Skip recommendations without treating them as a strong dislike
+✅ Mark anime as completed
+📚 Persistent My Anime library
+🔎 Local anime search
+🏷️ Genre and discovery filters
+📺 Multi-season anime support
+🟢 Ongoing / 🔵 Completed / 🟡 Upcoming release states
+🧩 Story, theme, trope, and narrative preference modeling
+📊 Visual Taste Profile dashboard
+💡 Recommendation explanations
+📋 Copy anime titles for searching on your preferred website
+💾 Local data persistence
+📥 Data export/import
+🎯 Taste recalibration
+🔄 Recommendation refresh
+🛡️ No login, cloud account, or API key required
+🧠 How AnimeSense Works
+```text
+                User
+                 │
+                 ▼
+        ┌─────────────────┐
+        │ User Interaction│
+        │ Rate / Complete │
+        │ Search / Skip   │
+        └────────┬────────┘
+                 │
+                 ▼
+        ┌─────────────────┐
+        │ Signal Processor│
+        └────────┬────────┘
+                 │
+                 ▼
+        ┌─────────────────┐
+        │ Feature         │
+        │ Extraction      │
+        └────────┬────────┘
+                 │
+                 ▼
+        ┌─────────────────┐
+        │ Taste Profile   │
+        │ Learning Engine │
+        └────────┬────────┘
+                 │
+                 ▼
+        ┌─────────────────┐
+        │ Candidate       │
+        │ Generation      │
+        └────────┬────────┘
+                 │
+                 ▼
+        ┌─────────────────┐
+        │ Recommendation  │
+        │ Scoring         │
+        └────────┬────────┘
+                 │
+                 ▼
+        ┌─────────────────┐
+        │ Diversity / MMR │
+        │ Re-ranking      │
+        └────────┬────────┘
+                 │
+                 ▼
+          Recommendations
+```
+AnimeSense is designed around a local recommendation pipeline rather than a remote recommendation service.
+🎯 Taste Learning
+AnimeSense can learn from multiple types of user interaction, including:
+Explicit ratings
+Marking anime complete
+Search/discovery actions
+Recommendation feedback
+Skipping recommendations
+Initial onboarding preferences
+Story and narrative preferences
+The profile can model preferences across:
+Genres
+Themes
+Story characteristics
+Pacing
+Tone
+Story focus
+Protagonist archetypes
+Tropes
+Tags
+New users start with an onboarding flow that establishes an initial preference profile. The profile then evolves as the user interacts with AnimeSense.
+🤖 Recommendation Algorithms
+The recommendation system is composed of several stages.
+Candidate generation
+Candidates are filtered before scoring so completed or explicitly excluded anime do not dominate the recommendation pool.
+Feature compatibility
+The current recommendation modules include:
+Cosine similarity for vector-based preference compatibility
+Jaccard similarity for set-based feature overlap
+Quality and novelty
+Recommendations can incorporate:
+Global quality signals
+Novelty / inverse-frequency scoring
+User taste compatibility
+Diversity
+AnimeSense uses Maximal Marginal Relevance (MMR)-style diversity re-ranking to avoid returning a list containing many nearly identical anime.
+Explanations
+Recommendations include human-readable explanations describing why an anime matches the user's current profile.
+🆕 First-Time Setup
+When AnimeSense is used for the first time, onboarding establishes an initial taste profile.
+Step 1 — Genres & Themes
+Choose multiple preferences from the supported taxonomy, such as:
+Action
+Fantasy
+Adventure
+Isekai
+Cyberpunk
+and other supported entries
+Step 2 — Story Preferences
+Configure narrative preferences such as:
+Protagonist archetype
+Story pacing
+Narrative tone
+Story-focus priority
+Step 3 — Known Anime Calibration
+Search for anime you already know and rate them using:
+```text
+😞  1 — Very Poor
+😕  2 — Poor
+😐  3 — Okay
+🙂  4 — Good
+🤩  5 — Excellent
+```
+AnimeSense uses this information to establish the initial recommendation profile.
+🏠 Home Recommendations
+The Home view presents a recommendation snapshot.
+Cards can contain:
+Anime title
+Match percentage
+Discovery badge
+Release status
+Episode information
+Score
+Genres/themes
+Explanation
+Rating controls
+Skip
+Copy title
+Mark complete
+Feedback controls
+Skip
+`Skip` removes the selected anime from the active recommendation list without treating it as a strong negative taste signal.
+The remaining recommendations stay in their existing order.
+Mark Complete
+`Mark Complete` removes the anime from Home and adds it to My Anime.
+Completed anime can still contribute to taste learning while being excluded from future recommendations.
+Refresh
+The header refresh action explicitly generates a new recommendation set. Closing and reopening the popup does not intentionally act as a refresh.
+🔎 Search
+The Search view searches the bundled local anime catalog.
+It supports available alternate title information and discovery filters such as genre.
+The catalog also supports multi-season franchise exploration.
+📺 Multi-Season Anime
+AnimeSense represents seasons separately so a franchise can contain different release states.
+Supported release states include:
+🔵 Completed
+🟢 Ongoing
+🟡 Upcoming
+Season-level user actions can distinguish between completed, watching/caught-up, and planned states.
+This allows an earlier season to be completed while a later season is ongoing or unreleased.
+📚 My Anime
+The My Anime section provides a persistent personal library.
+It supports library status management and filtering where implemented, along with rating management for supported entries.
+Removing an item from the library can return it to the recommendation candidate pool according to the current recommendation rules.
+📊 Taste Profile
+The Taste view provides a visual representation of the learned profile.
+It includes summary information such as:
+Profile confidence
+Completed anime count
+Interaction count
+Average rating
+Preference visualization shows positive and negative learned feature weights.
+The profile is intended to become more useful as the user provides more feedback.
+⚙️ Settings
+Settings provides controls for:
+Taste recalibration
+Data export/import
+Exploration preferences
+Title-format preferences
+Factory reset
+Factory Reset
+Factory Reset removes stored AnimeSense user data and returns the extension to its initial setup state.
+🔐 Privacy
+AnimeSense is designed as an offline-first local extension.
+The current implementation uses browser-local storage and a bundled local anime catalog.
+The current architecture does not require:
+User accounts
+Login
+API keys
+A cloud recommendation backend
+User profile and library information are intended to remain inside the browser's extension storage.
+📦 Project Structure
+```text
 animesense-v1.0.3/
-├── manifest.json            # Manifest V3 extension configuration
-├── README.md                # Project documentation
-├── TESTER_GUIDE.md          # Manual testing scenarios & verification matrix
-├── assets/                  # Extension icons (16px, 48px, 128px)
-│   ├── icon-16.png
-│   ├── icon-48.png
-│   └── icon-128.png
-├── background/              # Extension background service worker
-│   └── service-worker.js
-├── config/                  # Configuration & taxonomy registries
-│   ├── constants.js         # Signal weights, bounds, and thresholds
-│   └── taxonomy.js          # 81-entry canonical taxonomy registry
-├── data/                    # Local static metadata
-│   ├── catalog.json         # Bundled offline 104-anime dataset
-│   ├── catalog-data.js      # Catalog data module
-│   └── index.js
-├── evaluation/              # Beta evaluation & session funnel analytics
-│   ├── evaluation-service.js
-│   ├── failure-classifier.js
-│   └── index.js
-├── library/                 # Personal library & snapshot management
-│   ├── library-service.js
-│   └── index.js
-├── metadata/                # Offline search & metadata lookup
-│   ├── provider.interface.js
-│   ├── static-provider.js
-│   └── index.js
-├── models/                  # Domain data schemas
-│   ├── anime.js
-│   ├── evaluation.js
-│   ├── index.js
-│   ├── interaction.js
-│   ├── onboarding.js
-│   ├── recommendation.js
-│   ├── settings.js
-│   ├── taste-profile.js
-│   └── user-state.js
-├── popup/                   # Popup user interface & views
-│   ├── popup.html           # Main popup DOM structure
-│   ├── popup.css            # Dark theme stylesheet
-│   ├── popup.js             # Main router & controller
+├── manifest.json
+├── README.md
+├── TESTER_GUIDE.md
+├── assets/
+├── background/
+├── config/
+├── data/
+├── evaluation/
+├── library/
+├── metadata/
+├── models/
+├── popup/
 │   └── views/
-│       ├── home-view.js     # Persistent recommendation snapshot view
-│       ├── my-anime-view.js # Completed library view
-│       ├── onboarding-view.js # 3-step Taste Setup flow
-│       ├── search-view.js   # Catalog search & multi-season view
-│       ├── settings-view.js # Settings, recalibration & backup view
-│       ├── taste-view.js    # Taste profile visualization view
-│       ├── ui-helpers.js    # DOM helpers, toasts, rating widgets
-│       └── index.js
-├── profile/                 # Machine learning & taste profile engine
-│   ├── feature-extractor.js # Multi-dimensional feature extraction
-│   ├── learning-engine.js   # Score updating, normalization & rebuilding
-│   ├── signal-processor.js  # Behavioral signal calculations
-│   ├── taste-profile-service.js # Profile persistence and lifecycle
-│   └── index.js
-├── recommendation/          # Recommendation scoring & MMR diversity
-│   ├── baseline-recommender.js # Cold-start popularity baseline
-│   ├── candidate-generator.js # Hard exclusion filtering
-│   ├── diversity-reranker.js  # MMR diversity re-ranking algorithm
-│   ├── explanation-generator.js # Transparent reasoning generator
-│   ├── feature-scorer.js    # Cosine and Jaccard compatibility scoring
-│   ├── novelty-scorer.js    # Inverse frequency novelty scoring
-│   ├── quality-scorer.js    # Global score weighting
-│   ├── recommendation-engine.js # Recommendation orchestration
-│   ├── similarity.js        # Vector similarity math
-│   └── index.js
-├── storage/                 # Storage abstraction & Chrome storage engine
-│   ├── chrome-local-storage.js # chrome.storage.local implementation
-│   ├── memory-storage.js    # In-memory storage fallback
-│   ├── storage-service.js   # Typed storage service layer
-│   ├── storage.interface.js
-│   └── index.js
-└── utils/                   # Shared utilities
-    ├── id-generator.js      # Unique ID generator
-    ├── vector-math.js       # Vector math & clamping functions
-    └── index.js                                                                                                                                                                          
-    
-# AnimeSense 🎌 — Beta Tester Guide
-
-**Target Version:** `v1.0.3`  
-**Target Environment:** Opera Desktop, Google Chrome, Brave Browser, Microsoft Edge  
-**Build Architecture:** Manifest V3 (Offline-First Local Extension)  
-
----
-
-## 📌 Introduction for Testers
-
-Thank you for testing **AnimeSense**! AnimeSense is a privacy-focused, client-side anime recommendation extension. It runs 100% locally in your browser with no cloud accounts, no API keys, and zero telemetry.
-
-This guide provides structured test scenarios to verify core features, edge cases, and UI interactions.
-
----
-
-## 🛠️ Step 1: Installation & Setup
-
-1. **Extract Archive:** Unzip `animesense-v1.0.3.zip` to a folder on your computer (e.g. `C:\animesense-v1.0.3`).
-2. **Open Extensions Page:**
-   - In **Opera:** Navigate to `opera://extensions`
-   - In **Chrome / Brave / Edge:** Navigate to `chrome://extensions`
-3. **Enable Developer Mode:** Turn ON the **Developer Mode** toggle (top-right corner).
-4. **Load Extension:** Click **Load unpacked** and select the project folder containing `manifest.json`.
-5. **Pin Icon:** Pin **AnimeSense** to your browser toolbar for quick access.
-
----
-
-## 🧪 Test Scenarios & Verification Matrix
-
-### Test Scenario 1: First-Launch Taste Setup (Onboarding)
-- [ ] **Step 1 / 3 (Genres & Themes):**
-  - Verify title: *"Let's learn your taste"*.
-  - Use the search bar to type `"Isekai"` or `"Cyberpunk"` — verify pills filter instantly.
-  - Click category pills (`[ All ] [ Genres ] [ Themes ] [ Demographics ]`) — verify list filters correctly.
-  - Select 3–5 genres/themes (e.g., `Action`, `Fantasy`, `Adventure`). Selected items should glow purple with a checkmark (`✓ Action`).
-  - Click **Next →**.
-- [ ] **Step 2 / 3 (Story & Narrative Tone):**
-  - Verify 4 narrative questions: *Protagonist Archetype*, *Story Pacing*, *Narrative Tone*, and *Story Focus Priority*.
-  - Click your preferences (e.g. `⚡ Strong / Overpowered`, `⏩ Fast`, `🌑 Dark & Gritty`, `🗺️ World-Building`). Selected buttons should highlight purple.
-  - Click **Next →**.
-- [ ] **Step 3 / 3 (Known Anime Calibration):**
-  - Type an anime you have watched (e.g., `"Solo Leveling"` or `"Re:ZERO"`) into the search bar.
-  - Click the dropdown item to add it to your calibration list.
-  - Click a face emoji (`😞` to `🤩`) to rate it.
-  - Click **✨ Build My Recommendations**.
-- [ ] **Expected Result:** Extension displays toast confirmation, transitions to the **Home** tab, and renders your first personalized recommendation feed.
-
----
-
-### Test Scenario 2: Home Recommendation Snapshot & Action Semantics
-- [ ] **Recommendation Cards:**
-  - Verify card hierarchy: Title, Match % Badge (`XX% Match` or `Popular & Quality Discovery`), Release Status badge (`🔵 Completed` / `🟢 Ongoing` / `🟡 Upcoming`), Episode count, Score, Genres/Themes tags, and Explanation bullet points.
-- [ ] **Copy Action:**
-  - Click `[ 📋 Copy ]` on a card. Verify toast: `"Copied '<Title>'!"`.
-  - Paste into address bar or notepad — verify the title matches.
-  - Verify the recommendation cards do **NOT** reorder or regenerate.
-- [ ] **5-Face Emoji Rating:**
-  - Click `🤩` (5/5) or `🙂` (4/5) on a recommendation card.
-  - Verify toast: `"Rated: 🤩 Excellent! Updated taste profile."`.
-  - Verify the active recommendation feed remains stable and does **NOT** shift or reload.
-- [ ] **Skip Action (`[ ⏭️ Skip ]`):**
-  - Click `[ ⏭️ Skip ]` on the first recommendation card.
-  - Verify toast: `"Skipped"`.
-  - Verify **ONLY** that card disappears, the next card slides up to position #1, and the remaining list length decreases by 1 (no random cards injected).
-- [ ] **Mark Complete (`[ ✓ Complete ]`):**
-  - Click `[ ✓ Complete ]` on a recommendation.
-  - Verify toast: `"Marked as Completed! Added to library."`.
-  - Verify the item is removed from Home and added to **My Anime**.
-- [ ] **Beta Feedback:**
-  - Click `👍 Useful`, `👎 Not for me`, or `⏳ Maybe later` on a card.
-  - Verify feedback highlights purple and toast confirms feedback saved.
-
----
-
-### Test Scenario 3: Explicit Header Refresh (`✨ AnimeSense ↻`)
-- [ ] **Header Refresh Interaction:**
-  - After rating or completing anime in Test Scenario 2, click the **`✨ AnimeSense ↻`** header logo.
-  - Verify toast: `"Recommendations refreshed"`.
-  - Verify the feed regenerates 10 fresh recommendations reflecting your updated taste profile.
-  - Verify completed anime are strictly excluded.
-
----
-
-### Test Scenario 4: Search & Multi-Season Franchise Exploration
-- [ ] **16-Genre Filter Bar:**
-  - Switch to the **Search** tab.
-  - Click `Fantasy` — verify catalog filters to fantasy titles.
-  - Click `Action` as well — verify OR discovery semantics (shows anime with Fantasy OR Action).
-  - Click `[ Clear Filters ]` — verify full 104-anime catalog is restored.
-- [ ] **Text Search:**
-  - Search by canonical title (`"Attack on Titan"`), English title (`"Jobless Reincarnation"`), Romaji (`"Sousou no Frieren"`), or acronym (`"FMAB"`).
-  - Verify matching results appear immediately.
-- [ ] **Multi-Season Accordion Expansion:**
-  - Find a multi-season show (e.g. *Attack on Titan*, *Re:ZERO*, *Demon Slayer*).
-  - Click `"4 Seasons ▼"`.
-  - Verify accordion expands to list Season 1, Season 2, Season 3, and Season 4 with individual episode counts, release statuses (`🔵 Completed` / `🟢 Ongoing` / `🟡 Upcoming`), and contextual action buttons (`[ ✓ Complete ]`, `[ ✓ Caught Up ]`, `[ ＋ Plan ]`).
-  - Click `"4 Seasons ▲"` to collapse.
-
----
-
-### Test Scenario 5: My Anime Library Management
-- [ ] **Status Filtering Tabs:**
-  - Switch to the **My Anime** tab.
-  - Click through filter tabs: `Completed`, `Watching`, `Planned`, `Caught Up`, `All`.
-  - Verify only anime matching the selected status appear.
-- [ ] **Search & Genre Filter in Library:**
-  - Filter by genre or type in search box — verify personal library filters dynamically.
-- [ ] **Rating Editor:**
-  - Click face emojis on a completed card — verify rating updates instantly.
-- [ ] **Safe Removal:**
-  - Click `[ ✕ Remove ]` on an item.
-  - Confirm the modal popup.
-  - Verify item is removed from completed library and returned to candidate recommendation pool.
-
----
-
-### Test Scenario 6: Taste Profile Visualization Dashboard
-- [ ] **2x2 Metrics Grid:**
-  - Switch to the **Taste** tab.
-  - Verify 4 compact metric boxes: *Profile Confidence* (HIGH/MED/LOW), *Completed* count, *Interactions* count, and *Avg Rating*.
-- [ ] **Horizontal Preference Bars:**
-  - Verify **🔥 Top Positive Preferences** displays gradient purple bars with normalized values (e.g. `+1.00`, `+0.80`).
-  - If you rated titles low (1/5 or 2/5), verify **💔 Lower Preferences & Aversions** displays rose gradient bars with negative values (e.g. `-0.42`).
-
----
-
-### Test Scenario 7: Settings & Data Recalibration
-- [ ] **Recalibrate Taste:**
-  - Switch to **Settings**.
-  - Click `[ 🎯 Recalibrate Taste Preferences ]`.
-  - Verify Taste Setup opens in recalibration mode. Change preferences and click finish.
-  - Verify updated priors are applied while your Completed Library remains preserved.
-- [ ] **Data Export & Import:**
-  - Click `[ 📥 Export My Data (JSON) ]` — verify `animesense_backup_YYYY-MM-DD.json` downloads.
-  - Open JSON file in a text editor — verify valid JSON containing taste profile and library states.
-- [ ] **Exploration Ratio & Title Format:**
-  - Change exploration rate to 20% (Adventurous) and title format to Romaji.
-  - Copy a title from Home — verify Romaji title is copied.
-- [ ] **Factory Reset:**
-  - Click `[ Delete All Data (Factory Reset) ]` and confirm.
-  - Verify all data is wiped and the extension restarts at **Taste Setup Step 1 / 3**.
-
----
-
-### Test Scenario 8: Stability & Persistence Edge Cases
-- [ ] **Popup Close & Reopen:**
-  - Open Home, copy a title, and click outside the extension to close the popup.
-  - Reopen AnimeSense — verify the **exact same recommendation snapshot** is restored (no regeneration).
-- [ ] **Browser Restart:**
-  - Close Opera / Chrome completely and reopen.
-  - Open AnimeSense — verify your snapshot, completed library, and taste profile are intact.
-
----
-
-## 📝 Bug Reporting Template
-
-If you encounter any unexpected behavior, please submit a report with the following details:
-Bug Report Format:
--------------------------------------------------------
-1. Browser & Version: [e.g. Opera 112 / Chrome 127]
-2. Extension Version: v1.0.3
-3. Step to Reproduce: [e.g. Clicked Skip on Home recommendation #2]
-4. Observed Behavior: [e.g. Recommendation list reloaded full set]
-5. Expected Behavior: [e.g. Only item #2 should be removed, list shrinks to 9]
-6. Console Errors (if any): Right-click popup -> Inspect -> Console tab
--------------------------------------------------------
+├── profile/
+├── recommendation/
+├── storage/
+└── utils/
+```
+Directory	Purpose
+`background/`	Manifest V3 service worker
+`config/`	Constants, signal weights, taxonomy
+`data/`	Bundled local anime catalog
+`evaluation/`	Beta evaluation and feedback infrastructure
+`library/`	Personal library and recommendation snapshots
+`metadata/`	Local metadata/search provider
+`models/`	Application domain models
+`popup/`	Extension UI and views
+`profile/`	Taste learning and profile generation
+`recommendation/`	Candidate generation, scoring, similarity and diversity
+`storage/`	Browser-local persistence
+`utils/`	Shared utilities and vector math
+🚀 Installation
+AnimeSense v1.0.3 is distributed as an unpacked Manifest V3 extension for testing.
+Opera
+Extract the AnimeSense archive.
+Open `opera://extensions`.
+Enable Developer Mode.
+Click Load unpacked.
+Select the folder containing `manifest.json`.
+Pin AnimeSense to the browser toolbar.
+Chrome / Chromium browsers
+Open `chrome://extensions`, enable Developer mode, click Load unpacked, and select the AnimeSense folder containing `manifest.json`.
+Compatible Chromium-family browsers may include Chrome, Brave, Edge, and Opera Desktop.
+🧪 Beta Testing
+A detailed manual testing guide is included in:
+```text
+TESTER_GUIDE.md
+```
+It covers onboarding, recommendations, ratings, Skip, Copy, Mark Complete, refresh, search, genre filtering, multi-season behavior, My Anime, Taste Profile, Settings, data export/import, factory reset, persistence, and bug reporting.
+Quick test
+```text
+1. Complete Taste Setup.
+2. Open Home.
+3. Review recommendations.
+4. Rate a few anime.
+5. Skip one recommendation.
+6. Mark one anime complete.
+7. Open My Anime.
+8. Search for an anime.
+9. Explore a multi-season title.
+10. Open Taste Profile.
+11. Close and reopen the popup.
+12. Explicitly refresh recommendations.
+```
+🌐 Browser Support
+AnimeSense uses standard Manifest V3 browser-extension APIs.
+Target environments:
+Opera Desktop
+Google Chrome
+Brave
+Microsoft Edge
+The beta has specifically been tested in Opera Desktop and Chromium-based environments.
+⚠️ Current Limitations
+AnimeSense v1.0.3 is a beta project.
+Anime metadata comes from the bundled offline catalog.
+The catalog is finite and does not represent every anime.
+Recommendation quality improves as the user provides more feedback.
+External anime metadata providers are not required by the current offline architecture.
+AnimeSense is not a streaming service.
+It does not download anime.
+It does not bypass DRM.
+It does not extract protected video streams.
+🗺️ Roadmap
+Potential future work includes:
+Larger and richer anime metadata
+Additional metadata providers
+More advanced preference learning
+Improved recommendation calibration
+Better season/watch-status modeling
+Optional browser-page metadata detection
+Notifications for relevant anime updates
+Additional recommendation evaluation
+Broader browser compatibility testing
+Future features should preserve the project's local-first and privacy-oriented design where practical.
+🤝 Beta Feedback
+When reporting a problem, include:
+```text
+Browser & Version:
+Extension Version:
+Steps to Reproduce:
+Expected Behavior:
+Observed Behavior:
+Console Errors:
+```
+📄 License
+License status should be explicitly defined before the project is distributed as an open-source project.
+👤 Project Status
+AnimeSense is currently a personal beta / experimental project.
+The goal is to build a lightweight anime recommendation assistant that becomes more useful over time by learning the user's individual taste rather than relying only on generic popularity rankings.
+Current release: `v1.0.3`
