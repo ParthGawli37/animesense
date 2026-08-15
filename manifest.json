@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "AnimeSense — Personal Anime Intelligence",
+  "version": "1.0.3",
+  "description": "Lightweight personal anime recommendation and discovery engine for Opera and Chromium browsers.",
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AnimeSense Discovery"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  }
+}

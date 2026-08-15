@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimeSense</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="theme-dark">
+  <div id="app" class="app-container">
+    <!-- Header (Fixed at top with interactive refresh) -->
+    <header class="app-header">
+      <div class="logo-group clickable-header" id="header-logo-btn" role="button" tabindex="0" title="Click to refresh recommendations" aria-label="Refresh recommendations">
+        <span class="logo-icon">✨</span>
+        <h1 class="app-title">AnimeSense</h1>
+        <span class="refresh-indicator" aria-hidden="true">↻</span>
+      </div>
+      <div class="status-indicator">
+        <span class="pulse-dot"></span>
+        <span id="header-status-text" class="status-text">Ready</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs (Fixed at top) -->
+    <nav class="tab-nav" id="app-tab-nav" role="tablist" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="home" role="tab" aria-selected="true" aria-controls="tab-home">
+        Home
+      </button>
+      <button class="nav-btn" data-tab="my-anime" role="tab" aria-selected="false" aria-controls="tab-my-anime">
+        My Anime
+      </button>
+      <button class="nav-btn" data-tab="search" role="tab" aria-selected="false" aria-controls="tab-search">
+        Search
+      </button>
+      <button class="nav-btn" data-tab="taste" role="tab" aria-selected="false" aria-controls="tab-taste">
+        Taste
+      </button>
+      <button class="nav-btn" data-tab="settings" role="tab" aria-selected="false" aria-controls="tab-settings">
+        Settings
+      </button>
+    </nav>
+
+    <!-- Main Content Area (Scrollable only here) -->
+    <main id="main-content" class="main-content">
+      <!-- Tab Panes -->
+      <section id="tab-onboarding" class="tab-pane" role="tabpanel"></section>
+      <section id="tab-home" class="tab-pane active" role="tabpanel"></section>
+      <section id="tab-my-anime" class="tab-pane" role="tabpanel"></section>
+      <section id="tab-search" class="tab-pane" role="tabpanel"></section>
+      <section id="tab-taste" class="tab-pane" role="tabpanel"></section>
+      <section id="tab-settings" class="tab-pane" role="tabpanel"></section>
+    </main>
+
+    <!-- Confirmation Modal Container -->
+    <div id="modal-container" class="modal-root hidden"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
