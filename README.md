@@ -1,7 +1,9 @@
-# AnimeSense 
+# AnimeSense 🎌
 ### Personal Anime Intelligence — Discover Anime Based on *Your* Taste
 
-> **Current Version:** `v1.0.3`  
+> **A newer version is available:** `v1.0.4` is in [Anime-Sense](https://github.com/ParthGawli37/Anime-Sense). It adds online search, bookmarks and a type filter. This repository keeps `v1.0.3`.
+
+> **Version here:** `v1.0.3`  
 > **Status:** Beta / Personal Project  
 > **Platform:** Opera Desktop + Chromium-based browsers  
 > **Architecture:** Manifest V3 • Offline-first • Client-side
@@ -525,11 +527,7 @@ The Search page is not restricted to anime already completed by the user.
 
 It searches the bundled anime catalog.
 
-Search can be combined with discovery filters such as:
-
-- Genre
-- Type
-- Other supported taxonomy/category filters
+Search can be combined with a filter for one or more of 16 genres.
 
 The search system also supports alternate title information where available.
 
@@ -809,7 +807,6 @@ animesense-v1.0.3/
 │
 ├── manifest.json
 ├── README.md
-├── TESTER_GUIDE.md
 │
 ├── assets/
 │   ├── icon-16.png
@@ -876,7 +873,7 @@ You do **not** need to know programming to test AnimeSense.
 
 ## Step 1 — Download AnimeSense
 
-Obtain the AnimeSense `v1.0.3` extension archive.
+On this GitHub page, choose **Code > Download ZIP**.
 
 Extract the ZIP to a normal folder.
 
@@ -1198,7 +1195,7 @@ can find:
 Fullmetal Alchemist: Brotherhood
 ```
 
-Use the available genre/type filters to narrow discovery.
+Use the genre filter to narrow discovery.
 
 ---
 
@@ -1364,13 +1361,8 @@ Taste Setup
 
 AnimeSense is currently a beta project.
 
-A detailed tester guide is included:
-
-```text
-TESTER_GUIDE.md
-```
-
-The tester guide contains structured scenarios for:
+There is no separate tester guide in this repository. The README of
+[Anime-Sense](https://github.com/ParthGawli37/Anime-Sense) has one for `v1.0.4`. Things worth testing here:
 
 - First-launch setup
 - Home recommendations
